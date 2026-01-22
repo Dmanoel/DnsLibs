@@ -16,7 +16,6 @@ A DNS proxy library that supports all existing DNS protocols including `DNS-over
 #### Building
 
 If it is a clean build, export custom conan packages to the local conan repository.
-See https://github.com/AdguardTeam/NativeLibsCommon/blob/master/README.md for details.
 
 Execute the following commands in Terminal:
 
