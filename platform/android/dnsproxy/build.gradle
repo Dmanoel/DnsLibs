@@ -1,0 +1,32 @@
+buildscript {
+    // Apply some addional properties for buildscript section
+    try { apply from: 'buildscript.additional.gradle', to: buildscript } catch (Exception ignored) { }
+
+    repositories {
+        google()
+        jcenter()
+    }
+
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.4.0'
+    }
+}
+
+// Apply some additional logic on demand
+try { apply from: 'additional.gradle' } catch (Exception ignored) { }
+
+allprojects {
+    repositories {
+        google()
+        jcenter()
+        maven {
+            url 'https://art.int.agrd.dev/artifactory/adguard'
+        }
+    }
+}
+
+// FIXME this causes Android Studio to always recompile the native library each time something is being run
+//task clean(type: Delete) {
+//    delete rootProject.buildDir
+//    rootProject.allprojects { delete new File("${it.projectDir}/.cxx") }
+//}

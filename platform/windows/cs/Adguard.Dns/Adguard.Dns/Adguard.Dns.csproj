@@ -1,0 +1,131 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <Import Project="..\common.props" />
+  <!-- Delay Signing -->
+  <PropertyGroup>
+    <SignAssembly>true</SignAssembly>
+    <DelaySign>true</DelaySign>
+    <AssemblyOriginatorKeyFile>../adguard.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{2C37C247-618D-4FE9-A022-CF9181D8781C}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Adguard.Dns</RootNamespace>
+    <AssemblyName>Adguard.Dns</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <LangVersion>7.3</LangVersion>
+    <DocumentationFile>$(TargetDir)\Adguard.Dns.xml</DocumentationFile>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AdGuard.Utils.Base, Version=1.1.0.0, Culture=neutral, PublicKeyToken=cc321ba03e90d705, processorArchitecture=MSIL">
+      <HintPath>..\packages\Adguard.Utils.Base.1.1.94\lib\net45\AdGuard.Utils.Base.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.SQLite, Version=1.0.106.0, Culture=neutral, PublicKeyToken=db937bc2d44ff139, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Data.SQLite.Core.1.0.106\lib\net45\System.Data.SQLite.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Runtime.InteropServices.RuntimeInformation, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.InteropServices.RuntimeInformation.4.3.0\lib\net45\System.Runtime.InteropServices.RuntimeInformation.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\SolutionInfo.cs">
+      <Link>Properties\SolutionInfo.cs</Link>
+    </Compile>
+    <Compile Include="AGDnsApi.cs" />
+    <Compile Include="Api\DnsProxyServer\Callbacks\IDnsProxyServerCallbackConfiguration.cs" />
+    <Compile Include="Api\DnsProxyServer\Callbacks\ICertificateVerificationCallback.cs" />
+    <Compile Include="Api\DnsProxyServer\Configs\DnsMessageInfo.cs" />
+    <Compile Include="Api\DnsProxyServer\Configs\ProxySettingsOverrides.cs" />
+    <Compile Include="Api\DnsProxyServer\Configs\Dns64Settings.cs" />
+    <Compile Include="Api\DnsProxyServer\Configs\DnsApiConfiguration.cs" />
+    <Compile Include="Api\DnsProxyServer\Configs\DnsProxySettings.cs" />
+    <Compile Include="Api\DnsProxyServer\Configs\DnsStamp.cs" />
+    <Compile Include="Api\DnsProxyServer\Configs\EngineParams.cs" />
+    <Compile Include="Api\DnsProxyServer\Configs\FilterParams.cs" />
+    <Compile Include="Api\DnsProxyServer\Configs\OutboundProxyAuthInfo.cs" />
+    <Compile Include="Api\DnsProxyServer\Configs\OutboundProxySettings.cs" />
+    <Compile Include="Api\DnsProxyServer\Configs\UpstreamOptions.cs" />
+    <Compile Include="Api\DnsProxyServer\Configs\ListenerSettings.cs" />
+    <Compile Include="Api\DnsProxyServer\EventArgs\CertificateVerificationEventArgs.cs" />
+    <Compile Include="Api\DnsProxyServer\EventArgs\DnsRequestProcessedEventArgs.cs" />
+    <Compile Include="Api\FilteringLogAction\FilteringLogAction.cs" />
+    <Compile Include="Api\FilteringLogAction\FilteringLogRuleGenerator.cs" />
+    <Compile Include="Api\FilteringLogAction\IFilteringLogRuleGenerator.cs" />
+    <Compile Include="DnsProxyServer\IDnsProxyServer.cs" />
+    <Compile Include="DnsProxyServer\DnsProxyServer.cs" />
+    <Compile Include="Exceptions\DnsExceptionHandler.cs" />
+    <Compile Include="Exceptions\DnsProxyInitializationException.cs" />
+    <Compile Include="Exceptions\IUnhandledExceptionConfiguration.cs" />
+    <Compile Include="Exceptions\UnhandledExceptionCallbackAdapter.cs" />
+    <Compile Include="Helpers\DnsApiConverter.cs" />
+    <Compile Include="Helpers\LocalMarshalUtils.cs" />
+    <Compile Include="Helpers\TestUpstreamCallbacksAdapter.cs" />
+    <Compile Include="Helpers\ProxyServerCallbacksAdapter.cs" />
+    <Compile Include="Logging\DnsLoggerAdapter.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Provider\DnsLibsDllProvider.cs" />
+    <Compile Include="Utils\DnsUtils.cs" />
+    <Compile Include="Utils\CertificateVerificationCallback.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="x86\**" CopyToOutputDirectory="Always" />
+    <None Include="x64\**" CopyToOutputDirectory="Always" />
+    <None Include="Arm64\**" CopyToOutputDirectory="Always" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <!-- Post build script -->
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <GetAssemblyIdentity AssemblyFiles="$(TargetPath)">
+      <Output TaskParameter="Assemblies" ItemName="DNS" />
+    </GetAssemblyIdentity>
+    <Exec Command="python -u $(ProjectDir)/../BuildEvents\Post\adguardDns.py --solution_dir=$(ProjectDir)/../ --project_dir=$(ProjectDir) --target_dir=$(TargetDir) --configuration_name=$(ConfigurationName) " />
+  </Target>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="..\packages\System.Data.SQLite.Core.1.0.106\build\net45\System.Data.SQLite.Core.targets" Condition="Exists('..\packages\System.Data.SQLite.Core.1.0.106\build\net45\System.Data.SQLite.Core.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\System.Data.SQLite.Core.1.0.106\build\net45\System.Data.SQLite.Core.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\System.Data.SQLite.Core.1.0.106\build\net45\System.Data.SQLite.Core.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.NETFramework.ReferenceAssemblies.net45.1.0.3\build\Microsoft.NETFramework.ReferenceAssemblies.net45.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.NETFramework.ReferenceAssemblies.net45.1.0.3\build\Microsoft.NETFramework.ReferenceAssemblies.net45.targets'))" />
+  </Target>
+  <Import Project="..\packages\Adguard.Utils.Adapters.1.0.9\build\Adguard.Utils.targets" Condition="Exists('..\packages\Adguard.Utils.Adapters.1.0.9\build\Adguard.Utils.Adapters.targets')" />
+  <Import Project="..\packages\Microsoft.NETFramework.ReferenceAssemblies.net45.1.0.3\build\Microsoft.NETFramework.ReferenceAssemblies.net45.targets" Condition="Exists('..\packages\Microsoft.NETFramework.ReferenceAssemblies.net45.1.0.3\build\Microsoft.NETFramework.ReferenceAssemblies.net45.targets')" />
+</Project>
